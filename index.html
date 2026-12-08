@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Termografía de mama · Clasificador CNN con atención</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="vendor/ort/ort.wasm.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<main>
+  <h1>Clasificador de termografías de mama</h1>
+  <p class="lead">Sube las matrices de temperatura (<code>.txt</code>) de un paciente. Cada carpeta se trata como un paciente y el resultado final se decide por votación mayoritaria de sus imágenes.</p>
+
+  <div id="drop">
+    <p><strong>Arrastra aquí una o varias carpetas de pacientes</strong> o archivos .txt</p>
+    <div class="buttons">
+      <label class="btn">Elegir carpeta<input id="folder" type="file" webkitdirectory multiple hidden></label>
+      <label class="btn secondary">Elegir archivos<input id="files" type="file" accept=".txt" multiple hidden></label>
+    </div>
+    <p class="privacy">Los archivos se procesan en tu navegador. No se suben a ningún servidor.</p>
+  </div>
+
+  <p id="status">Cargando modelo…</p>
+  <div id="results"></div>
+
+  <p class="disclaimer">Herramienta de investigación académica. El resultado no es un diagnóstico médico y no sustituye la valoración de un especialista.</p>
+</main>
+</body>
+</html>
