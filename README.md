@@ -28,7 +28,14 @@ Settings → Pages → Deploy from a branch → `main` / root. No requiere servi
 ```html
 <iframe src="https://<usuario>.github.io/cnntermografia/" style="width:100%;height:900px;border:0"></iframe>
 ```
-Al terminar, la página envía `postMessage({type:'cnntermografia:result', summary})` a la página contenedora.
+Parámetros de URL opcionales: `?lang=es|en`, `?theme=dark|light`, `?controls=0` (oculta los botones flotantes
+si la página contenedora ya tiene los suyos).
+
+La página contenedora puede sincronizar idioma y tema en vivo:
+```js
+iframe.contentWindow.postMessage({ type: 'cnntermografia:settings', lang: 'en', theme: 'light' }, '*');
+```
+Al terminar un análisis, la página envía `{ type: 'cnntermografia:result', summary }` a la página contenedora.
 
 ## Estructura
 - `index.html`, `css/`, `js/` – la aplicación web
